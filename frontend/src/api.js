@@ -1,21 +1,9 @@
-// Todas as chamadas ao backend ficam aqui. Os componentes não conhecem as URLs.
-
 async function enviar(caminho) {
-  let resposta
-  try {
-    resposta = await fetch(caminho, { method: 'POST' })
-  } catch {
-    throw new Error('Não consegui falar com o servidor.')
-  }
-
-  // Se o corpo não for JSON (backend desligado, por exemplo), usa null.
+  const resposta = await fetch(caminho, { method: 'POST' })
   const corpo = await resposta.json().catch(() => null)
 
   if (!resposta.ok) {
-    // "mensagem" é a chave que o GlobalExceptionHandler devolve.
-    throw new Error(
-      corpo?.mensagem ?? 'O servidor não respondeu. O backend está ligado na porta 8080?',
-    )
+    throw new Error(corpo?.mensagem ?? 'Erro ao falar com o servidor. O backend está ligado?')
   }
   return corpo
 }
